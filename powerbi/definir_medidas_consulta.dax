@@ -1,0 +1,96 @@
+DEFINE
+    MEASURE 'Medidas'[Adolescentes seleccionados] =
+        COUNTROWS('Fact_Adolescentes')
+    MEASURE 'Medidas'[Adolescentes validos] =
+        CALCULATE([Adolescentes seleccionados], KEEPFILTERS('Dim_Validez'[Validez_ID] = 1))
+    MEASURE 'Medidas'[Adolescentes excluidos] =
+        CALCULATE([Adolescentes seleccionados], KEEPFILTERS('Dim_Validez'[Validez_ID] = 2))
+    MEASURE 'Medidas'[Poblacion expandida seleccionada] =
+        SUM('Fact_Adolescentes'[FEX_C])
+    MEASURE 'Medidas'[Poblacion expandida valida] =
+        CALCULATE([Poblacion expandida seleccionada], KEEPFILTERS('Dim_Validez'[Validez_ID] = 1))
+    MEASURE 'Medidas'[Adolescentes comparacion] =
+        CALCULATE([Adolescentes validos], KEEPFILTERS('Dim_Suficiencia'[Suficiencia_ID] IN {1, 2}))
+    MEASURE 'Medidas'[Suma ponderada Y] =
+        CALCULATE(SUMX('Fact_Adolescentes', 'Fact_Adolescentes'[Y] * 'Fact_Adolescentes'[FEX_C]), KEEPFILTERS('Dim_Validez'[Validez_ID] = 1))
+    MEASURE 'Medidas'[Rezago medio ponderado] =
+        DIVIDE([Suma ponderada Y], [Poblacion expandida valida])
+    MEASURE 'Medidas'[Suma ponderada Y alternativa] =
+        CALCULATE(SUMX('Fact_Adolescentes', 'Fact_Adolescentes'[Y_alt] * 'Fact_Adolescentes'[FEX_C]), KEEPFILTERS('Dim_Validez'[Validez_ID] = 1))
+    MEASURE 'Medidas'[Rezago medio alternativo] =
+        DIVIDE([Suma ponderada Y alternativa], [Poblacion expandida valida])
+    MEASURE 'Medidas'[Rezago medio muestral] =
+        CALCULATE(AVERAGE('Fact_Adolescentes'[Y]), KEEPFILTERS('Dim_Validez'[Validez_ID] = 1))
+    MEASURE 'Medidas'[Participacion muestral por X] =
+        DIVIDE([Adolescentes validos], CALCULATE([Adolescentes validos], REMOVEFILTERS('Dim_Suficiencia')))
+    MEASURE 'Medidas'[Participacion expandida por X] =
+        DIVIDE([Poblacion expandida valida], CALCULATE([Poblacion expandida valida], REMOVEFILTERS('Dim_Suficiencia')))
+    MEASURE 'Medidas'[Distribucion ponderada Y] =
+        DIVIDE([Poblacion expandida valida], CALCULATE([Poblacion expandida valida], REMOVEFILTERS('Fact_Adolescentes'[Y])))
+    MEASURE 'Medidas'[Brecha economica ponderada] =
+        VAR A = CALCULATE([Rezago medio ponderado], REMOVEFILTERS('Dim_Suficiencia'), 'Dim_Suficiencia'[Suficiencia_ID] = 1)
+        VAR B = CALCULATE([Rezago medio ponderado], REMOVEFILTERS('Dim_Suficiencia'), 'Dim_Suficiencia'[Suficiencia_ID] = 2)
+        RETURN IF(ISBLANK(A) || ISBLANK(B), BLANK(), A - B)
+    MEASURE 'Medidas'[Brecha economica alternativa] =
+        VAR A = CALCULATE([Rezago medio alternativo], REMOVEFILTERS('Dim_Suficiencia'), 'Dim_Suficiencia'[Suficiencia_ID] = 1)
+        VAR B = CALCULATE([Rezago medio alternativo], REMOVEFILTERS('Dim_Suficiencia'), 'Dim_Suficiencia'[Suficiencia_ID] = 2)
+        RETURN IF(ISBLANK(A) || ISBLANK(B), BLANK(), A - B)
+    MEASURE 'Medidas'[Brecha economica muestral] =
+        VAR A = CALCULATE([Rezago medio muestral], REMOVEFILTERS('Dim_Suficiencia'), 'Dim_Suficiencia'[Suficiencia_ID] = 1)
+        VAR B = CALCULATE([Rezago medio muestral], REMOVEFILTERS('Dim_Suficiencia'), 'Dim_Suficiencia'[Suficiencia_ID] = 2)
+        RETURN IF(ISBLANK(A) || ISBLANK(B), BLANK(), A - B)
+    MEASURE 'Medidas'[Dominio inferencial fijo] =
+        IF(ISCROSSFILTERED('Fact_Adolescentes'), 0, 1)
+    MEASURE 'Medidas'[Media R Estimacion] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_MediasInferenciales'[Estimacion_ID]), SELECTEDVALUE('Fact_MediasInferenciales'[media_ponderada]), BLANK())
+    MEASURE 'Medidas'[Media R LI95] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_MediasInferenciales'[Estimacion_ID]), SELECTEDVALUE('Fact_MediasInferenciales'[li95]), BLANK())
+    MEASURE 'Medidas'[Media R LS95] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_MediasInferenciales'[Estimacion_ID]), SELECTEDVALUE('Fact_MediasInferenciales'[ls95]), BLANK())
+    MEASURE 'Medidas'[Media R n] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_MediasInferenciales'[Estimacion_ID]), SELECTEDVALUE('Fact_MediasInferenciales'[n]), BLANK())
+    MEASURE 'Medidas'[Contraste R Estimacion] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Contrastes'[Estimacion_ID]), SELECTEDVALUE('Fact_Contrastes'[estimacion]), BLANK())
+    MEASURE 'Medidas'[Contraste R LI95] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Contrastes'[Estimacion_ID]), SELECTEDVALUE('Fact_Contrastes'[li95]), BLANK())
+    MEASURE 'Medidas'[Contraste R LS95] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Contrastes'[Estimacion_ID]), SELECTEDVALUE('Fact_Contrastes'[ls95]), BLANK())
+    MEASURE 'Medidas'[Contraste R n dominio] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Contrastes'[Estimacion_ID]), SELECTEDVALUE('Fact_Contrastes'[n_dominio]), BLANK())
+    MEASURE 'Medidas'[Interaccion R Estimacion] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Interacciones'[Estimacion_ID]), SELECTEDVALUE('Fact_Interacciones'[estimacion]), BLANK())
+    MEASURE 'Medidas'[Interaccion R LI95] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Interacciones'[Estimacion_ID]), SELECTEDVALUE('Fact_Interacciones'[li95]), BLANK())
+    MEASURE 'Medidas'[Interaccion R LS95] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Interacciones'[Estimacion_ID]), SELECTEDVALUE('Fact_Interacciones'[ls95]), BLANK())
+    MEASURE 'Medidas'[Interaccion R p] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Interacciones'[Estimacion_ID]), SELECTEDVALUE('Fact_Interacciones'[p_bilateral]), BLANK())
+    MEASURE 'Medidas'[Interaccion R p Holm] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Interacciones'[Estimacion_ID]), SELECTEDVALUE('Fact_Interacciones'[p_holm_2_interacciones]), BLANK())
+    MEASURE 'Medidas'[Interaccion R n dominio] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Interacciones'[Estimacion_ID]), SELECTEDVALUE('Fact_Interacciones'[n_dominio]), BLANK())
+    MEASURE 'Medidas'[Brecha ajustada R Estimacion] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_BrechasAjustadas'[Estimacion_ID]), SELECTEDVALUE('Fact_BrechasAjustadas'[estimacion]), BLANK())
+    MEASURE 'Medidas'[Brecha ajustada R LI95] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_BrechasAjustadas'[Estimacion_ID]), SELECTEDVALUE('Fact_BrechasAjustadas'[li95]), BLANK())
+    MEASURE 'Medidas'[Brecha ajustada R LS95] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_BrechasAjustadas'[Estimacion_ID]), SELECTEDVALUE('Fact_BrechasAjustadas'[ls95]), BLANK())
+    MEASURE 'Medidas'[Aporte familiar R Estimacion] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_AporteFamiliar'[Estimacion_ID]), SELECTEDVALUE('Fact_AporteFamiliar'[estimacion]), BLANK())
+    MEASURE 'Medidas'[Aporte familiar R LI95] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_AporteFamiliar'[Estimacion_ID]), SELECTEDVALUE('Fact_AporteFamiliar'[li95]), BLANK())
+    MEASURE 'Medidas'[Aporte familiar R LS95] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_AporteFamiliar'[Estimacion_ID]), SELECTEDVALUE('Fact_AporteFamiliar'[ls95]), BLANK())
+    MEASURE 'Medidas'[Aporte familiar R p] =
+        IF([Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_AporteFamiliar'[Estimacion_ID]), SELECTEDVALUE('Fact_AporteFamiliar'[p_bilateral]), BLANK())
+    MEASURE 'Medidas'[n subgrupo brecha R] =
+        VAR Z = SELECTEDVALUE('Fact_Interacciones'[variable])
+        VAR G = SELECTEDVALUE('Fact_Interacciones'[grupo])
+        VAR Tipo = SELECTEDVALUE('Fact_Interacciones'[contraste])
+        RETURN
+        IF(
+            [Dominio inferencial fijo] = 1 && HASONEVALUE('Fact_Interacciones'[Estimacion_ID]) && Tipo = "Brecha economica",
+            CALCULATE(SUM('Fact_TamanosCeldas'[n_observado]), FILTER(ALL('Fact_TamanosCeldas'), 'Fact_TamanosCeldas'[variable] = Z && 'Fact_TamanosCeldas'[grupo] = G)),
+            BLANK()
+        )
+EVALUATE ROW("Medidas propuestas", 40)
