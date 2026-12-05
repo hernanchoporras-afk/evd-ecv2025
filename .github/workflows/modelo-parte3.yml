@@ -1,0 +1,95 @@
+
+name: ECV 2025 | Modelo dimensional Parte 3
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'codigo/**'
+      - 'run/**'
+      - 'datos/**'
+      - '.github/workflows/modelo-parte3.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  modelo-dimensional:
+    name: Generar y validar modelo dimensional
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Obtener fuentes
+        uses: actions/checkout@v4
+
+      - name: Preparar R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+
+      - name: Instalar dependencias
+        shell: Rscript {0}
+        run: |
+          install.packages('survey', repos = getOption('repos'))
+          stopifnot(requireNamespace('survey', quietly = TRUE))
+
+      - name: Verificar microdatos originales
+        run: Rscript --vanilla run/verificar_insumos.R
+
+      - name: Reconstruir analisis y generar modelo dimensional
+        run: Rscript --vanilla run/generar_parte3.R
+
+      - name: Verificar archivos del modelo
+        run: |
+          test -f modelo/hechos/Fact_Adolescentes.csv
+          test -f modelo/evidencia/Validacion_Modelo_CSV.csv
+          test -f modelo/evidencia/Control_Poblacion_Expandida.csv
+
+      - name: Resumir validacion del modelo
+        shell: Rscript {0}
+        run: |
+          v <- read.csv(
+            'modelo/evidencia/Validacion_Modelo_CSV.csv',
+            stringsAsFactors = FALSE
+          )
+
+          stopifnot(nrow(v) > 0, all(v$Estado == 'OK'))
+
+          resumen <- c(
+            '## Parte 3 - Modelo dimensional ECV 2025',
+            '',
+            sprintf('**Controles ejecutados:** %d', nrow(v)),
+            sprintf('**Controles aprobados:** %d', sum(v$Estado == 'OK')),
+            sprintf('**Controles fallidos:** %d', sum(v$Estado != 'OK')),
+            sprintf('**Maxima diferencia absoluta:** %.12g', max(abs(v$Diferencia))),
+            '',
+            '**Estado:** Modelo CSV validado contra R.',
+            '',
+            'Pendiente: validacion de relaciones y medidas DAX en Power BI.'
+          )
+
+          cat(
+            paste(resumen, collapse = '\n'),
+            file = Sys.getenv('GITHUB_STEP_SUMMARY')
+          )
+
+      - name: Publicar modelo dimensional
+        uses: actions/upload-artifact@v4
+        with:
+          name: modelo-ecv-2025-parte3
+          path: modelo/
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publicar evidencia estadistica
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-ecv-2025-parte3
+          path: |
+            resultados/
+            figuras/
+          retention-days: 30
+          if-no-files-found: error
