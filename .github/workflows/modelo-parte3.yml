@@ -48,6 +48,7 @@ jobs:
           test -f modelo/hechos/Fact_Adolescentes.csv
           test -f modelo/evidencia/Validacion_Modelo_CSV.csv
           test -f modelo/evidencia/Control_Poblacion_Expandida.csv
+          test -f modelo/evidencia/Referencias_Condicionadas_R.csv
 
       - name: Resumir validacion del modelo
         shell: Rscript {0}
