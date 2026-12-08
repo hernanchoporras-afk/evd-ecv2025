@@ -1,0 +1,142 @@
+% Anexo D - use \input{anexo_d.tex}; requiere graphicx,longtable,booktabs,array,pdflscape,caption
+\clearpage
+\begin{landscape}
+\section*{Anexo D. Guion del tablero}
+\noindent Documentación de preguntas, tareas, medidas y objetos de las cuatro páginas. Los intervalos proceden del análisis en R y no se recalculan mediante los segmentadores descriptivos.\par
+\smallskip
+\subsection*{D.1. Panorama}
+\noindent\textbf{Pregunta:} ¿A quién representa el diagnóstico y de cuánto es la brecha nacional?\par
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.08\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}@{}}
+\toprule
+\textbf{Página} & \textbf{Pregunta} & \textbf{Tarea} & \textbf{Medida o campo} & \textbf{Objeto visual} & \textbf{Mensaje} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Página} & \textbf{Pregunta} & \textbf{Tarea} & \textbf{Medida/campo} & \textbf{Objeto} & \textbf{Mensaje} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Panorama & Contexto · ¿Cuántos se identificaron? & Contar la población de partida & Adolescentes seleccionados & Tarjeta & 7.792 adolescentes de 15 y 16 años. \\
+Panorama & Contexto · ¿Cuántos tienen escolaridad comparable? & Delimitar el universo válido & Adolescentes validos & Tarjeta & 7.717 tienen un indicador de rezago comparable. \\
+Panorama & Contexto · ¿Cuántos quedan excluidos por medición? & Cuantificar la exclusión & Adolescentes excluidos & Tarjeta & 75 carecen de escolaridad comparable. \\
+Panorama & Contexto · ¿Quiénes entran al contraste? & Delimitar los dos grupos & Adolescentes comparacion & Tarjeta & 7.451. Los 266 del tercer grupo económico quedan fuera del contraste. \\
+Panorama & Contexto · ¿A cuántos adolescentes representan los válidos? & Distinguir conteo y expansión & Poblacion expandida valida & Tarjeta & 1.661.389 adolescentes representados, redondeado a personas. \\
+Panorama & Indagación · ¿Qué grupo tiene mayor rezago medio? & Comparar E[Y | X] & Rezago medio ponderado; Adolescentes validos (tooltip) & Barras horizontales & Insuficientes: 1,741 grados (n = 3.524). Justo alcanzan: 1,104 (n = 3.927). \\
+Panorama & Indagación · ¿Cuál es la diferencia? & Cuantificar el contraste & Contraste R Estimacion & Tarjeta & 0,6361 grados más de rezago en el grupo de ingresos insuficientes. \\
+Panorama & Contexto · ¿Cuál es el n del contraste? & Identificar el dominio inferencial & Contraste R n dominio & Tarjeta & 7.451 adolescentes en el contraste nacional. \\
+Panorama & Indagación · ¿Dónde empieza el IC? & Leer el límite inferior & Contraste R LI95 & Tarjeta & 0,5039 grados. \\
+Panorama & Indagación · ¿Dónde termina el IC? & Leer el límite superior & Contraste R LS95 & Tarjeta & 0,7684 grados. \\
+\end{longtable}
+\endgroup
+\clearpage
+\noindent\textbf{Nota de lectura:} Las barras parten de cero. Las tarjetas nacionales mantienen el dominio original de 7.451 adolescentes.\par
+\vspace{.6em}
+\begin{center}
+\includegraphics[width=.98\linewidth,height=.75\textheight,keepaspectratio]{capturas/pagina_1.png}
+\end{center}
+\captionof{figure}{Captura real en Power BI Desktop: Panorama.}
+\label{fig:anexoD1}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\subsection*{D.2. Contexto familiar}
+\noindent\textbf{Pregunta:} ¿Cambia la brecha económica según la ocupación del jefe o la composición del hogar?\par
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.08\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}@{}}
+\toprule
+\textbf{Página} & \textbf{Pregunta} & \textbf{Tarea} & \textbf{Medida o campo} & \textbf{Objeto visual} & \textbf{Mensaje} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Página} & \textbf{Pregunta} & \textbf{Tarea} & \textbf{Medida/campo} & \textbf{Objeto} & \textbf{Mensaje} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Contexto familiar & Contexto · ¿Qué condición laboral interesa? & Elegir el grupo laboral & Dim\_Ocupacion\_Jefe\allowbreak{}[Categoria] & Segmentador & Permite explorar hogares con jefe ocupado o no ocupado. \\
+Contexto familiar & Contexto · ¿Qué composición interesa? & Elegir el número de menores & Dim\_Composicion[Categoria] & Segmentador & Permite comparar hogares con un menor o con dos o más. \\
+Contexto familiar & Indagación · ¿Qué rezago tiene cada grupo en la selección? & Comparar E[Y | X,Z] & Rezago medio ponderado; Adolescentes validos (tooltip) & Barras horizontales & Las medias económicas y los tamaños de celda responden a ambos filtros. \\
+Contexto familiar & Indagación · ¿Cuánto separa a los dos grupos seleccionados? & Medir la diferencia dentro del contexto & Brecha economica ponderada & Tarjeta & Insuficientes menos justo alcanzan. Conserva los filtros familiares. \\
+Contexto familiar & Contexto · ¿Cuántos sustentan la comparación actual? & Vigilar el tamaño muestral & Adolescentes comparacion & Tarjeta & n observado de los dos grupos económicos para la selección vigente. \\
+Contexto familiar & Indagación · ¿Hay evidencia de diferencias entre brechas? & Contrastar interacciones directas & Fuente R: Fact\_Interacciones, estimacion, li95, ls95; IDs 3 y 6 & Imagen fija de puntos e IC & Ocupación: +0,1374 grados. Composición: \ensuremath{-}0,1877. Ambos IC incluyen cero. \\
+\end{longtable}
+\endgroup
+\clearpage
+\noindent\textbf{Nota de lectura:} Los segmentadores filtran descriptivos; los contrastes de interacción permanecen asociados con el dominio nacional fijo.\par
+\vspace{.6em}
+\begin{center}
+\includegraphics[width=.98\linewidth,height=.75\textheight,keepaspectratio]{capturas/pagina_2.png}
+\end{center}
+\captionof{figure}{Captura real en Power BI Desktop: Contexto familiar.}
+\label{fig:anexoD2}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\subsection*{D.3. Robustez}
+\noindent\textbf{Pregunta:} ¿Se conserva la dirección y cuánto depende la magnitud de la definición de rezago?\par
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.08\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}@{}}
+\toprule
+\textbf{Página} & \textbf{Pregunta} & \textbf{Tarea} & \textbf{Medida o campo} & \textbf{Objeto visual} & \textbf{Mensaje} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Página} & \textbf{Pregunta} & \textbf{Tarea} & \textbf{Medida/campo} & \textbf{Objeto} & \textbf{Mensaje} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Robustez & Indagación · ¿Qué brecha da el indicador principal? & Leer la estimación principal & Contraste R Estimacion; ID 1 & Tarjeta & 0,6361 grados con referencia edad menos seis. \\
+Robustez & Indagación · ¿Qué brecha da el indicador alternativo? & Leer la sensibilidad & Contraste R Estimacion; ID 3 & Tarjeta & 0,5144 grados con referencia edad menos siete. \\
+Robustez & Indagación · ¿Qué magnitudes son compatibles con ambas definiciones? & Comparar estimaciones e incertidumbre & Fuente R: Fact\_Contrastes, estimacion, li95, ls95; IDs 1 y 3 & Imagen fija de puntos e IC & IC principal [0,5039; 0,7684]. IC alternativo [0,4002; 0,6285]. Solo el segundo incluye 0,5. \\
+\end{longtable}
+\endgroup
+\clearpage
+\noindent\textbf{Nota de lectura:} Comparación del dominio original de 7.451 adolescentes en las dos definiciones; el umbral de 0,5 grados es una referencia operativa del equipo.\par
+\vspace{.6em}
+\begin{center}
+\includegraphics[width=.98\linewidth,height=.75\textheight,keepaspectratio]{capturas/pagina_3.png}
+\end{center}
+\captionof{figure}{Captura real en Power BI Desktop: Robustez.}
+\label{fig:anexoD3}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\subsection*{D.4. Decisión}
+\noindent\textbf{Pregunta:} ¿Qué dimensiones incorporar a la caracterización inicial de la Subdirección de Permanencia?\par
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.08\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}@{}}
+\toprule
+\textbf{Página} & \textbf{Pregunta} & \textbf{Tarea} & \textbf{Medida o campo} & \textbf{Objeto visual} & \textbf{Mensaje} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Página} & \textbf{Pregunta} & \textbf{Tarea} & \textbf{Medida/campo} & \textbf{Objeto} & \textbf{Mensaje} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Decisión & Indagación · ¿Persiste la brecha al ajustar por ambas condiciones familiares? & Resumir el contraste económico ajustado & Brecha ajustada R Estimacion; Fact\_BrechasAjustadas, ID 2 & Tarjeta e IC en texto & 0,5969 grados; IC 95 \% [0,4580; 0,7358]. Priorizar la suficiencia percibida en el diagnóstico. \\
+Decisión & Indagación · ¿Qué añade la composición familiar? & Interpretar el coeficiente aditivo & Aporte familiar R Estimacion; Fact\_AporteFamiliar, ID 2 & Tarjeta e IC en texto & Dos o más menores frente a uno: +0,2221 grados; IC 95 \% [0,0805; 0,3636]. \\
+Decisión & Decisión · ¿Qué uso permite la evidencia? & Traducir la asociación a una acción & Resultados de las páginas 1–4 & Texto de decisión & Caracterizar por suficiencia, registrar contexto familiar y validar con trayectorias escolares antes de asignar apoyos. \\
+\end{longtable}
+\endgroup
+\clearpage
+\noindent\textbf{Nota de lectura:} Los contrastes ajustados no se interpretan causalmente; el efecto aditivo y la interacción con la brecha responden preguntas distintas.\par
+\vspace{.6em}
+\begin{center}
+\includegraphics[width=.98\linewidth,height=.75\textheight,keepaspectratio]{capturas/pagina_4.png}
+\end{center}
+\captionof{figure}{Captura real en Power BI Desktop: Decisión.}
+\label{fig:anexoD4}
+\end{landscape}
