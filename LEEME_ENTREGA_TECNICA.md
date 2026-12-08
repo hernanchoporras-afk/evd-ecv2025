@@ -1,7 +1,6 @@
 # ECV 2025 — Cierre técnico de la Parte 3
 
-Este documento sustituye las instrucciones de preparación inicial del paquete técnico. El ETL, el modelo dimensional, el PBIX, los anexos A–D y la evidencia de validación están publicados. Se mantiene pendiente la incorporación y revisión del informe final integrado.
-
+Este documento sustituye las instrucciones de preparación inicial del paquete técnico. El ETL, el modelo dimensional, el PBIX, los anexos A–D y la evidencia de validación están publicados. El [informe final integrado](docs/parte3/ECV2025_Parte3_Informe_Final.pdf) está publicado y ha sido revisado frente a los requisitos de la entrega.
 ## 1. Entregables
 
 | Producto | Ubicación |
@@ -75,4 +74,4 @@ Las matrices CSV son evidencia complementaria y no necesitan cargarse en Overlea
 
 ## 5. Cierre de responsabilidades
 
-El responsable del ETL conserva el código y las evidencias reproducibles y los anexos A–C. El responsable de Power BI conserva el PBIX y el Anexo D. El responsable del informe integra los cuatro anexos y el cuerpo principal en un único PDF. El equipo debe revisar el documento integrado y publicar el informe cuando esté listo. La referencia vigente de los archivos es el [README principal](README.md).
+El responsable del ETL conserva el código y las evidencias reproducibles y los anexos A–C. El responsable de Power BI conserva el PBIX y el Anexo D. El responsable del informe integra los cuatro anexos y el cuerpo principal en un único PDF. El documento integrado ha sido revisado y publicado, completando los entregables técnicos y documentales del proyecto. La referencia vigente de los archivos es el [README principal](README.md).
