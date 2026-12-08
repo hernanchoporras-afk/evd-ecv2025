@@ -16,7 +16,7 @@
 | Anexos A–D en LaTeX y capturas | [docs/parte3/anexos_finales/](docs/parte3/anexos_finales/) |
 | Evidencias de validación | [docs/parte3/evidencia/](docs/parte3/evidencia/) |
 | Guía de cierre técnico | [LEEME_ENTREGA_TECNICA.md](LEEME_ENTREGA_TECNICA.md) |
-| Informe final integrado | Pendiente de incorporación al repositorio |
+| Informe final integrado | [Descargar informe final (PDF)](docs/parte3/ECV2025_Parte3_Informe_Final.pdf) |
 
 **Estado técnico:** 26/26 controles registrados del ETL, 251/251 resultados exportados de Power BI y 12/12 medias condicionadas con el diseño muestral utilizado en R. El modelo, el tablero y los cuatro anexos están publicados; queda pendiente incorporar y revisar el informe integrado.
 
