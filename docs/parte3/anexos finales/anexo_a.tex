@@ -1,0 +1,45 @@
+\clearpage
+\begin{landscape}
+\section*{Anexo A. Modelo de datos}
+\noindent \textbf{Grano:} una fila de la tabla de hechos corresponde a un adolescente de 15 o 16 años de la ECV 2025. Se conservan las 7.792 observaciones seleccionadas, incluidas 75 sin rezago comparable. Y, su definición alternativa, los grados aprobados y el factor de expansión FEX\_C pertenecen al mismo grano. Las seis dimensiones tienen llaves únicas y relaciones activas 1:* con filtro unidireccional hacia la tabla de hechos, como se aprecia en la captura. Las seis tablas de evidencia tienen granos de estimación distintos y se mantienen sin relaciones para no trasladar intervalos nacionales a subpoblaciones filtradas.
+
+\begin{center}
+\includegraphics[width=.95\linewidth,height=.55\textheight,keepaspectratio]{capturas/Modelo_dimensional_Desktop.png}
+\end{center}
+\captionof{figure}{Vista Modelo del archivo ECV2025\_Parte3\_Final.pbix, captura entregada por Persona 2.}
+\label{fig:anexoAmodelo}
+\smallskip
+\noindent ETL 07 = \texttt{codigo/parte3/07\_etl\_dimensional.R}; ETL 08 = \texttt{codigo/parte3/08\_exportar\_evidencia.R} (lee \texttt{resultados/inferencia/}). Los conteos proceden de los CSV definitivos generados en R; la captura y el inventario interno del PBIX confirman las 14 tablas (13 analíticas y una de medidas). Los dos CSV de control se conservan fuera de las tablas analíticas. Las llaves originales de encuesta, el estrato y el segmento permanecen en R. La ejecución reproducible de referencia es GitHub Actions n.\,1 (commit \texttt{0d9f7b0}).
+\clearpage
+\subsection*{Descripción de las tablas}
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.225\linewidth}@{}}
+\toprule
+\textbf{Tabla} & \textbf{Tipo} & \textbf{Grano} & \textbf{Llave y relaciones} & \textbf{Filas} & \textbf{Origen} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Tabla} & \textbf{Tipo} & \textbf{Grano} & \textbf{Llave y relaciones} & \textbf{Filas} & \textbf{Origen} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{Fact\_\allowbreak{}Adolescentes} & Hechos & Adolescente de 15–16 años & \texttt{Adolescente\_\allowbreak{}ID}\newline Seis FK a dimensiones & 7792 & ETL 07; base y dis reconstruidos por Partes 1 y 2 \\
+\texttt{Dim\_\allowbreak{}Suficiencia} & Dimensión & Una categoría: 3 categorías de suficiencia económica & \texttt{Suficiencia\_\allowbreak{}ID}\newline 1:N hacia Fact\_Adolescentes; filtro único & 3 & ETL 07 \\
+\texttt{Dim\_\allowbreak{}Ocupacion\_\allowbreak{}Jefe} & Dimensión & Una categoría: 2 categorías de ocupación ampliada del jefe & \texttt{Ocupacion\_\allowbreak{}ID}\newline 1:N hacia Fact\_Adolescentes; filtro único & 2 & ETL 07 \\
+\texttt{Dim\_\allowbreak{}Composicion} & Dimensión & Una categoría: 2 categorías de cantidad de menores & \texttt{Composicion\_\allowbreak{}ID}\newline 1:N hacia Fact\_Adolescentes; filtro único & 2 & ETL 07 \\
+\texttt{Dim\_\allowbreak{}Adolescente} & Dimensión & Una categoría: 2 edades: 15 y 16 & \texttt{Edad\_\allowbreak{}ID}\newline 1:N hacia Fact\_Adolescentes; filtro único & 2 & ETL 07 \\
+\texttt{Dim\_\allowbreak{}Asistencia} & Dimensión & Una categoría: 2 condiciones de asistencia & \texttt{Asistencia\_\allowbreak{}ID}\newline 1:N hacia Fact\_Adolescentes; filtro único & 2 & ETL 07 \\
+\texttt{Dim\_\allowbreak{}Validez} & Dimensión & Una categoría: 2 condiciones de comparabilidad de Y & \texttt{Validez\_\allowbreak{}ID}\newline 1:N hacia Fact\_Adolescentes; filtro único & 2 & ETL 07 \\
+\texttt{Fact\_\allowbreak{}MediasInferenciales} & Evidencia de grano distinto & Categoría X & \texttt{Estimacion\_\allowbreak{}ID}\newline Independiente & 3 & ETL 08: 01\_\allowbreak{}medias\_\allowbreak{}diseno.csv \\
+\texttt{Fact\_\allowbreak{}Contrastes} & Evidencia de grano distinto & Contraste y especificación & \texttt{Estimacion\_\allowbreak{}ID}\newline Independiente & 3 & ETL 08: 02\_\allowbreak{}contrastes.csv \\
+\texttt{Fact\_\allowbreak{}Interacciones} & Evidencia de grano distinto & Indicador, Z, contraste y grupo & \texttt{Estimacion\_\allowbreak{}ID}\newline Independiente & 12 & ETL 08: 09\_\allowbreak{}interacciones\_\allowbreak{}Z1\_\allowbreak{}Z2.csv \\
+\texttt{Fact\_\allowbreak{}BrechasAjustadas} & Evidencia de grano distinto & Indicador y modelo aditivo & \texttt{Estimacion\_\allowbreak{}ID}\newline Independiente & 4 & ETL 08: 10\_\allowbreak{}brechas\_\allowbreak{}ajustadas.csv \\
+\texttt{Fact\_\allowbreak{}AporteFamiliar} & Evidencia de grano distinto & Indicador y coeficiente familiar & \texttt{Estimacion\_\allowbreak{}ID}\newline Independiente & 4 & ETL 08: 12\_\allowbreak{}aporte\_\allowbreak{}familiar\_\allowbreak{}ajustado.csv \\
+\texttt{Fact\_\allowbreak{}TamanosCeldas} & Evidencia de grano distinto & Z, X y grupo & \texttt{Estimacion\_\allowbreak{}ID}\newline Independiente & 8 & ETL 08: 13\_\allowbreak{}tamanios\_\allowbreak{}celdas.csv \\
+\texttt{Medidas} & Tabla técnica & Una fila auxiliar oculta & \texttt{No aplica}\newline Sin relaciones & 1 (auxiliar) & Tabla manual en Power BI; 40 definiciones DAX en consulta guardada. \\
+\end{longtable}
+\endgroup
+\end{landscape}

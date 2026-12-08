@@ -1,0 +1,116 @@
+\clearpage
+\begin{landscape}
+\section*{Anexo B. Validación del modelo frente a las partes 1 y 2}
+\noindent Se compararon los 251 casos de la matriz original con la exportación entregada por Persona 2 mediante el comparador reproducible \texttt{run/validar\_powerbi.py}: 251 aprobados, incluidos 19 valores BLANK esperados. Los conteos deben coincidir exactamente; las diferencias numéricas se juzgan con las tolerancias por caso de la matriz, no con los valores redondeados de presentación. Las referencias de las medias ponderadas condicionadas se derivaron de los hechos definitivos exportados por R; no son medias publicadas en la Parte 2. Los valores no ponderados sí proceden de las tablas de EDA de la Parte 1. La ejecución adicional de \texttt{survey::svyby} aprobó las 12 celdas (máxima diferencia absoluta $4{,}44\times10^{-16}$ frente a la matriz; tolerancia $10^{-8}$). Véase \texttt{Referencias\_Condicionadas\_R.csv}, ejecución 5 de GitHub Actions (commit \texttt{f4fe289}).
+\subsection*{B.1. Población, grupos y comparación principal}
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+\textbf{Cifra de referencia (caso)} & \textbf{R / código} & \textbf{Power BI / medida} & \textbf{Diferencia y explicación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Cifra de referencia (caso)} & \textbf{R / código} & \textbf{Power BI / medida} & \textbf{Diferencia y explicación} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Adolescentes seleccionados (V137) & 7.792 & 7.792 & 0; OK \\
+Adolescentes validos (V138) & 7.717 & 7.717 & 0; OK \\
+Adolescentes excluidos (V139) & 75 & 75 & 0; OK \\
+Adolescentes comparacion (V140) & 7.451 & 7.451 & 0; OK \\
+Poblacion expandida seleccionada (V144) & 1.680.251,62 & 1.680.251,62 & 1,024e-08; OK \\
+Poblacion expandida valida (V145) & 1.661.389,23 & 1.661.389,23 & -5,122e-09; OK \\
+n valido Insuficientes (V151) & 3.524 & 3.524 & 0; OK \\
+n valido Justo alcanzan (V180) & 3.927 & 3.927 & 0; OK \\
+n valido Superan (V209) & 266 & 266 & 0; OK \\
+Media ponderada Insuficientes (V152) & 1,740531 & 1,740531 & 0; OK \\
+Media ponderada Justo alcanzan (V181) & 1,104404 & 1,104404 & 0; OK \\
+Media ponderada Superan (V210) & 0,870291 & 0,870291 & 0; OK \\
+Brecha economica muestral (V143) & 0,605516 & 0,605516 & 0; OK \\
+Brecha economica ponderada (V141) & 0,636127 & 0,636127 & 0; OK \\
+Brecha economica alternativa (V142) & 0,514363 & 0,514363 & 0; OK \\
+Contraste R LI95 ID 1 (V016) & 0,503888 & 0,503888 & 0; OK \\
+Contraste R LS95 ID 1 (V019) & 0,768365 & 0,768365 & 0; OK \\
+Contraste R LI95 ID 3 (V018) & 0,400183 & 0,400183 & 0; OK \\
+Contraste R LS95 ID 3 (V021) & 0,628543 & 0,628543 & 0; OK \\
+\end{longtable}
+\endgroup
+\noindent Fuentes: controles de muestra, medias y contrastes de R, y controles CSV de la Parte 3 (archivos y valores completos en la matriz). La brecha muestral y la ponderada son estimandos distintos: se validan cada una contra su propia referencia. El grupo Superan se conserva en la cohorte descriptiva y no entra en el contraste principal ni en las barras comparativas de las páginas Panorama y Contexto familiar.
+\clearpage
+\subsection*{B.2. Medias condicionadas y tamaños de celda}
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.055\linewidth}@{}}
+\toprule
+\textbf{Celda X,Z} & \textbf{n} & \textbf{Media muestral (EDA / PBIX)} & \textbf{Media ponderada (R / PBIX)} & \textbf{Diferencias muestral / ponderada} & \textbf{Casos} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Celda X,Z} & \textbf{n} & \textbf{Media muestral (EDA / PBIX)} & \textbf{Media ponderada (R / PBIX)} & \textbf{Diferencias muestral / ponderada} & \textbf{Casos} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Z1 / Insuficientes / Jefe no ocupado & 924 & 1,871212 / 1,871212 & 1,773883 / 1,773883 & 0 / 0; OK & V170 / V169 \\
+Z1 / Insuficientes / Jefe ocupado & 2.600 & 1,910769 / 1,910769 & 1,729147 / 1,729147 & 0 / 3,331e-15; OK & V173 / V172 \\
+Z1 / Justo alcanzan / Jefe no ocupado & 817 & 1,347613 / 1,347613 & 1,249056 / 1,249056 & 0 / -1,776e-15; OK & V199 / V198 \\
+Z1 / Justo alcanzan / Jefe ocupado & 3.110 & 1,281029 / 1,281029 & 1,066947 / 1,066947 & 0 / 3,997e-15; OK & V202 / V201 \\
+Z1 / Superan / Jefe no ocupado & 44 & 1,090909 / 1,090909 & 0,853541 / 0,853541 & 0 / 0; OK & V228 / V227 \\
+Z1 / Superan / Jefe ocupado & 222 & 0,941441 / 0,941441 & 0,875195 / 0,875195 & 0 / 0; OK & V231 / V230 \\
+Z2 / Insuficientes / 1 menor & 1.107 & 1,696477 / 1,696477 & 1,666146 / 1,666146 & 0 / -2,220e-15; OK & V176 / V175 \\
+Z2 / Insuficientes / 2 o mas menores & 2.417 & 1,993794 / 1,993794 & 1,771335 / 1,771335 & 0 / 3,775e-15; OK & V179 / V178 \\
+Z2 / Justo alcanzan / 1 menor & 1.708 & 1,149883 / 1,149883 & 0,941301 / 0,941301 & 0 / 8,882e-16; OK & V205 / V204 \\
+Z2 / Justo alcanzan / 2 o mas menores & 2.219 & 1,406489 / 1,406489 & 1,234143 / 1,234143 & 0 / -4,663e-15; OK & V208 / V207 \\
+Z2 / Superan / 1 menor & 107 & 0,813084 / 0,813084 & 0,580785 / 0,580785 & 0 / 2,220e-16; OK & V234 / V233 \\
+Z2 / Superan / 2 o mas menores & 159 & 1,069182 / 1,069182 & 1,134806 / 1,134806 & 0 / -1,332e-15; OK & V237 / V236 \\
+\end{longtable}
+\endgroup
+\noindent Fuentes: \texttt{04\_rezago\_por\_X\_Z1.csv}, \texttt{05\_rezago\_por\_X\_Z2.csv} (Parte 1) y \texttt{Fact\_Adolescentes.csv} (Parte 3). Las 12 celdas ponderadas se recalcularon con $\sum_i Y_i FEX_{C,i}/\sum_i FEX_{C,i}$ sobre los registros válidos de cada celda y se contrastaron con \texttt{survey::svyby} sobre el diseño original: 12/12 dentro de tolerancia. La comparación directa con Power BI se conserva en \texttt{medias\_condicionadas\_svyby\_vs\_PowerBI.csv}. Los valores de la tabla conservan la referencia de la matriz original. Las diferencias se calculan con precisión completa y se muestran redondeadas; OK significa dentro de tolerancia.
+\clearpage
+\subsection*{B.3. Robustez, interacciones y ajuste}
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+\textbf{Cifra de referencia (caso)} & \textbf{R / código} & \textbf{Power BI / medida} & \textbf{Diferencia y explicación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Cifra de referencia (caso)} & \textbf{R / código} & \textbf{Power BI / medida} & \textbf{Diferencia y explicación} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Brecha Y / Jefe no ocupado (V238) & 0,524827 & 0,524827 & 0; OK \\
+Brecha Y / Jefe ocupado (V240) & 0,662200 & 0,662200 & 0; OK \\
+Brecha Y / 1 menor (V242) & 0,724845 & 0,724845 & -1,998e-15; OK \\
+Brecha Y / 2 o mas menores (V244) & 0,537192 & 0,537192 & 9,992e-16; OK \\
+Interaccion R Estimacion ID 3 (V027) & 0,137373 & 0,137373 & 9,992e-16; OK \\
+Interaccion R LI95 ID 3 (V039) & -0,232520 & -0,232520 & 0; OK \\
+Interaccion R LS95 ID 3 (V051) & 0,507265 & 0,507265 & 0; OK \\
+Interaccion R Estimacion ID 6 (V030) & -0,187653 & -0,187653 & 0; OK \\
+Interaccion R LI95 ID 6 (V042) & -0,519252 & -0,519252 & 0; OK \\
+Interaccion R LS95 ID 6 (V054) & 0,143946 & 0,143946 & 0; OK \\
+Interaccion R p Holm ID 3 (V075) & 0,534590 & 0,534590 & 9,992e-16; OK \\
+Interaccion R p Holm ID 6 (V078) & 0,534590 & 0,534590 & 9,992e-16; OK \\
+Brecha ajustada R Estimacion ID 2 (V098) & 0,596869 & 0,596869 & 0; OK \\
+Brecha ajustada R LI95 ID 2 (V102) & 0,457980 & 0,457980 & 0; OK \\
+Brecha ajustada R LS95 ID 2 (V106) & 0,735759 & 0,735759 & 0; OK \\
+Aporte familiar R Estimacion ID 2 (V110) & 0,222097 & 0,222097 & 0; OK \\
+Aporte familiar R LI95 ID 2 (V114) & 0,080549 & 0,080549 & 9,714e-17; OK \\
+Aporte familiar R LS95 ID 2 (V118) & 0,363646 & 0,363646 & 0; OK \\
+Dominio sin filtros (V246) & 1 & 1 & 0; OK \\
+Dominio filtrado por edad (V247) & 0 & 0 & 0; OK \\
+IC oculto si se filtra edad (V248) & BLANK & BLANK & BLANK; OK \\
+Estimacion multiple no agregable (V249) & BLANK & BLANK & BLANK; OK \\
+Brecha ignora filtro X (V250) & 0,636127 & 0,636127 & 0; OK \\
+Sin Y comparable: media vacia (V251) & BLANK & BLANK & BLANK; OK \\
+\end{longtable}
+\endgroup
+\noindent Fuentes: \texttt{09\_interacciones\_Z1\_Z2.csv}, \texttt{10\_brechas\_ajustadas.csv}, \texttt{12\_aporte\_familiar\_ajustado.csv} y casos de control de contexto. BLANK indica ausencia intencional de una estimación válida, no cero. Los resultados inferenciales de los gráficos fijos se contrastaron con los CSV y las capturas; no se recalculan con filtros descriptivos. La matriz íntegra de 251 filas y la comprobación de las celdas están en los archivos CSV complementarios.
+\end{landscape}
