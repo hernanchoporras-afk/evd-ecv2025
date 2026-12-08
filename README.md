@@ -377,4 +377,30 @@ El estudio forma parte de **Exploración y Visualización de Datos para lo Socio
 
 Su alcance integra la exploración, la inferencia estadística, la sensibilidad, la profundización familiar, el modelo dimensional reproducible y la visualización interactiva orientada a una decisión diagnóstica. El tablero, los anexos técnicos y el informe final integrado están publicados, completando los entregables de las tres partes del proyecto.
 
+
+## Versiones oficiales de las entregas académicas
+
+El repositorio conserva el desarrollo acumulativo del proyecto. Para facilitar la evaluación independiente de cada entrega, se identifican las siguientes versiones mediante commits específicos:
+
+| Entrega | Fecha | Versión del repositorio |
+| --- | --- | --- |
+| Parte 2 — Inferencia y profundización | 21 de noviembre de 2026 | [Consultar versión original](https://github.com/hernanchoporras-afk/evd-ecv2025/tree/fc32c3692d545f4aa19f374caf1dcd5fabc4fe8d) |
+| Parte 3 — Visualización y construcción de historias con datos | 8 de diciembre de 2026 | [Consultar versión definitiva](https://github.com/hernanchoporras-afk/evd-ecv2025/tree/edf2544189801c38db66e84e0b33be059ef28b52) |
+
+### Descarga de las versiones
+
+- [Parte 2 — Código y datos (ZIP)](https://github.com/hernanchoporras-afk/evd-ecv2025/archive/fc32c3692d545f4aa19f374caf1dcd5fabc4fe8d.zip)
+- [Parte 3 — Código, datos y entregables (ZIP)](https://github.com/hernanchoporras-afk/evd-ecv2025/archive/edf2544189801c38db66e84e0b33be059ef28b52.zip)
+
+### Trazabilidad entre entregas
+
+La Parte 3 amplía el trabajo de la Parte 2 mediante el modelo dimensional, los procesos ETL, Power BI, las validaciones y los anexos técnicos.
+
+El código estadístico, los microdatos, la metodología y las evidencias originales de la Parte 2 se mantienen sin modificaciones. El README principal se actualizó para documentar la evolución del proyecto.
+
+La versión histórica de la Parte 2 corresponde al último commit registrado antes del cierre del 21 de noviembre de 2026, en hora colombiana.
+
+[Consultar diferencias entre las versiones](https://github.com/hernanchoporras-afk/evd-ecv2025/compare/fc32c3692d545f4aa19f374caf1dcd5fabc4fe8d...edf2544189801c38db66e84e0b33be059ef28b52).
+
+
 **Equipo:** Hernán Felipe Yepes, Martín Santiago Gonzales y Jaime Alejandro Parra.
