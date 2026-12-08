@@ -1,24 +1,78 @@
-# ECV 2025 — Entrega técnica a los compañeros
+# ECV 2025 — Cierre técnico de la Parte 3
 
-Paquete adicional de la Parte 3. No sustituye el código de las entregas 1–2, el ETL ni el workflow existente. Basado en los dos ZIP definitivos compartidos (`modelo-ecv-2025-parte3.zip`, `evidencia-ecv-2025-parte3.zip`) y su contrato de datos. Los resultados de Power BI aún no se han generado.
+Este documento sustituye las instrucciones de preparación inicial del paquete técnico. El ETL, el modelo dimensional, el PBIX, los anexos A–D y la evidencia de validación están publicados. Se mantiene pendiente la incorporación y revisión del informe final integrado.
 
-1. Subir `powerbi/`, `docs/parte3/` y los dos scripts nuevos de `run/` a las rutas indicadas en GitHub. Mantener todos los archivos originales. Este README se puede publicar con el nombre actual.
-2. Compartir con Persona 2 el [workflow](https://github.com/hernanchoporras-afk/evd-ecv2025/actions/runs/47457799568), la guía `docs/parte3/guia_implementacion_powerbi.md` y `powerbi/`. Puede empezar sin intervención adicional del responsable de ETL.
-3. Compartir con Persona 3 las fuentes de evidencia y los borradores de anexos A–C. No dar por cerrados los anexos antes de recibir PBIX y capturas.
-4. Recibir de Persona 2 el archivo `resultado_powerbi.csv`, ejecutar `python run/validar_powerbi.py resultado_powerbi.csv`, revisar la matriz completada. Los casos con referencia vacía esperan `BLANK` explícito, no ausencia de una fila.
-5. Opcional para reforzar la trazabilidad de medias condicionadas ponderadas: ejecutar `Rscript --vanilla run/verificar_referencias_condicionadas.R` desde la raíz (requiere R y survey). Esta comprobación de 12 celdas no ha sido ejecutada aquí. No necesita modificar los scripts originales.
+## 1. Entregables
 
-## Inventario
+| Producto | Ubicación |
+| --- | --- |
+| ETL reproducible | [codigo/parte3/](codigo/parte3/) y [run/generar_parte3.R](run/generar_parte3.R) |
+| Modelo definitivo de R | [modelo/](modelo/) |
+| Power BI con datos importados | [ECV2025_Parte3_Final.pbix](powerbi/ECV2025_Parte3_Final.pbix) |
+| Código DAX y Power Query | [powerbi/](powerbi/) |
+| Anexos definitivos y recursos | [docs/parte3/anexos_finales/](docs/parte3/anexos_finales/) |
+| Evidencia complementaria | [docs/parte3/evidencia/](docs/parte3/evidencia/) |
 
-- `powerbi/medidas.dax`: 40 medidas propuestas, una por bloque.
-- `powerbi/definir_medidas_consulta.dax`: alternativa de carga en lote mediante Vista de consulta DAX.
-- `powerbi/validar_medidas.dax`: 251 pruebas sobre el modelo guardado.
-- `powerbi/consultas_powerquery.md`: función y 13 consultas M tipadas para carga parametrizada.
-- `docs/parte3/guia_implementacion_powerbi.md`: pasos completos y guion preliminar.
-- `docs/parte3/anexo_A_modelo_dimensional.md`: esquema y tabla de descripción; completar captura real.
-- `docs/parte3/anexo_B_validacion.csv`: referencias, tolerancias y columnas pendientes de valores reales de Power BI.
-- `docs/parte3/anexo_C_diccionario_medidas.md`: 40 medidas propuestas, fórmulas y casos de referencia; actualizar páginas/objetos reales.
-- `run/validar_powerbi.py`: comparador de resultados reales de Power BI con las referencias.
-- `run/verificar_referencias_condicionadas.R`: chequeo adicional con el diseño de encuesta original.
+La carpeta `modelo preliminar/` se conserva como antecedente histórico. Usar exclusivamente `modelo/` para una nueva importación del tablero. Las guías y matrices de referencia iniciales permanecen disponibles para preservar la trazabilidad.
 
-Las medidas DAX, consultas M y el PBIX deben validarse en Power BI Desktop. El diseño visual y las definiciones propuestas deben acordarse en equipo. Este paquete no contiene un PBIX ni resultados simulados presentados como reales.
+## 2. Reproducir el modelo y las validaciones en R
+
+Desde la raíz del repositorio, con R y `survey` instalados:
+
+```bash
+Rscript --vanilla -e "source('run/generar_parte3.R', encoding='UTF-8'); source('run/verificar_referencias_condicionadas.R', encoding='UTF-8')"
+```
+
+Alternativamente, ejecutar el [workflow de la Parte 3](https://github.com/hernanchoporras-afk/evd-ecv2025/actions/workflows/modelo-parte3.yml) en `main`. La [ejecución #5](https://github.com/hernanchoporras-afk/evd-ecv2025/actions/runs/47973965613) del commit `f4fe289` finalizó correctamente. Los artefactos `modelo-ecv-2025-parte3` y `evidencia-ecv-2025-parte3` tienen una retención de 30 días; las tablas dimensionales y las evidencias finales están conservadas en el repositorio.
+
+## 3. Power BI: abrir, actualizar y validar
+
+1. Descargar `powerbi/ECV2025_Parte3_Final.pbix` y abrirlo en Power BI Desktop. El modelo ya contiene los datos importados, seis relaciones y un catálogo de 40 medidas DAX.
+2. No actualizar las fuentes si solo se desea consultar el tablero. Para reconstruir la importación, consultar la [guía de implementación](docs/parte3/guia_implementacion_powerbi.md) y las [consultas M](powerbi/consultas_powerquery.md), apuntando `RutaModelo` a la carpeta definitiva `modelo/`.
+3. Para repetir las comprobaciones DAX, ejecutar [validar_medidas.dax](powerbi/validar_medidas.dax) en una consulta nueva sobre el modelo persistido. Exportar las 251 filas con `Caso` y `Valor_PowerBI`. No sustituir valores `BLANK` esperados por cero.
+4. Ejecutar el comparador, desde la raíz, con Python 3. Para repetirlo sobre los resultados ya entregados:
+
+```bash
+python run/validar_powerbi.py docs/parte3/evidencia/Validacion_251_original.csv
+```
+
+El comparador escribe por defecto `docs/parte3/anexo_B_validacion_completado.csv`. Los resultados finales conservados están en `docs/parte3/evidencia/anexo_B_validacion_completado.csv`. No es necesario instalar dependencias de Python. No modificar la matriz original para hacer coincidir los resultados.
+
+| Validación | Resultado | Evidencia |
+| --- | ---: | --- |
+| Controles registrados de ETL | 26/26 | [CSV](modelo/evidencia/Validacion_Modelo_CSV.csv) |
+| Resultados exportados de Power BI | 251/251 | [CSV](docs/parte3/evidencia/anexo_B_validacion_completado.csv) |
+| Medias ponderadas condicionadas con `survey::svyby` | 12/12 | [CSV](modelo/evidencia/Referencias_Condicionadas_R.csv) |
+| Comparación directa de medias condicionadas con Power BI | 12/12 | [CSV](docs/parte3/evidencia/medias_condicionadas_svyby_vs_PowerBI.csv) |
+
+La auditoría contrastó la estructura del PBIX, sus consultas guardadas, las capturas y los resultados exportados. No volvió a ejecutar el motor de Power BI Desktop. El hash del ZIP compartido del modelo no coincide con el digest del artefacto remoto; las cifras fueron verificadas, pero no se certifica la identidad binaria del ZIP.
+
+Los cuatro apartados del tablero son Panorama, Contexto familiar, Robustez y Decisión. Los filtros se utilizan para exploración descriptiva. Los gráficos fijos de intervalos en Contexto familiar y Robustez proceden de R; no se recalculan con los filtros. En Decisión, los intervalos se presentan como texto fijo. La validación de concordancia no demuestra causalidad.
+
+## 4. Integración de los anexos en Overleaf
+
+Descargar los cuatro archivos `.tex` de [anexos_finales/](docs/parte3/anexos_finales/) y su carpeta `capturas/`. Copiarlos al mismo nivel que `main.tex` en el proyecto de Overleaf, conservando exactamente los nombres de las imágenes. Incluir en el preámbulo los paquetes necesarios, sin duplicarlos si ya existen:
+
+```latex
+\usepackage{graphicx,longtable,booktabs,array,pdflscape,caption}
+```
+
+Después del cuerpo del informe:
+
+```latex
+\input{anexo_a.tex}
+\input{anexo_b.tex}
+\input{anexo_c.tex}
+\input{anexo_d.tex}
+```
+
+- A: descripción del modelo implementado, relaciones, grano, llaves y procedencia.
+- B: validación resumida y referencias de la evidencia complementaria.
+- C: diccionario de las 40 medidas y vinculación con las páginas reales.
+- D: guion de visualizaciones y capturas del tablero.
+
+Las matrices CSV son evidencia complementaria y no necesitan cargarse en Overleaf para compilar los anexos. El cuerpo principal debe respetar el límite de tres páginas (sin contar portada ni anexos), máximo tres figuras, tamaño carta, fuente de 11 puntos, interlineado sencillo y márgenes de 2,5 cm. Revisar la compilación del documento integrado y la coherencia de las referencias a las visualizaciones antes de la entrega.
+
+## 5. Cierre de responsabilidades
+
+El responsable del ETL conserva el código y las evidencias reproducibles y los anexos A–C. El responsable de Power BI conserva el PBIX y el Anexo D. El responsable del informe integra los cuatro anexos y el cuerpo principal en un único PDF. El equipo debe revisar el documento integrado y publicar el informe cuando esté listo. La referencia vigente de los archivos es el [README principal](README.md).

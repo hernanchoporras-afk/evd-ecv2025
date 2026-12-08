@@ -1,9 +1,24 @@
-
 # Rezago educativo adolescente y condiciones familiares en Colombia
 
-**Un estudio exploratorio e inferencial con microdatos de la Encuesta Nacional de Calidad de Vida (ECV) 2025.**
+**Un estudio exploratorio, inferencial y de visualización interactiva con microdatos de la Encuesta Nacional de Calidad de Vida (ECV) 2025.**
 
 [![Evidencia reproducible](https://github.com/hernanchoporras-afk/evd-ecv2025/actions/workflows/analisis-ecv.yml/badge.svg)](https://github.com/hernanchoporras-afk/evd-ecv2025/actions/workflows/analisis-ecv.yml)
+[![Modelo dimensional Parte 3](https://github.com/hernanchoporras-afk/evd-ecv2025/actions/workflows/modelo-parte3.yml/badge.svg)](https://github.com/hernanchoporras-afk/evd-ecv2025/actions/workflows/modelo-parte3.yml)
+
+## Entregables y acceso directo
+
+| Componente | Ubicación |
+| --- | --- |
+| Código reproducible y ETL | [codigo/](codigo/) y [run/generar_parte3.R](run/generar_parte3.R) |
+| Modelo dimensional definitivo | [modelo/](modelo/) |
+| Tablero con datos importados | [ECV2025_Parte3_Final.pbix](powerbi/ECV2025_Parte3_Final.pbix) |
+| Medidas DAX y consultas Power Query | [powerbi/](powerbi/) |
+| Anexos A–D en LaTeX y capturas | [docs/parte3/anexos_finales/](docs/parte3/anexos_finales/) |
+| Evidencias de validación | [docs/parte3/evidencia/](docs/parte3/evidencia/) |
+| Guía de cierre técnico | [LEEME_ENTREGA_TECNICA.md](LEEME_ENTREGA_TECNICA.md) |
+| Informe final integrado | Pendiente de incorporación al repositorio |
+
+**Estado técnico:** 26/26 controles registrados del ETL, 251/251 resultados exportados de Power BI y 12/12 medias condicionadas con el diseño muestral utilizado en R. El modelo, el tablero y los cuatro anexos están publicados; queda pendiente incorporar y revisar el informe integrado.
 
 ## Una pregunta de interés público
 
@@ -118,14 +133,58 @@ No se incorporaron ACP, segmentación ni modelos predictivos únicamente por com
 
 **La decisión diagnóstica es provisional:** conservar las dimensiones informativas, validar la medición del rezago y evitar interpretaciones causales o reglas automáticas de atención individual.
 
+## Parte 3 — Modelo dimensional y visualización interactiva
+
+La tercera entrega integra la exploración y la inferencia previas con un modelo dimensional y un tablero de Power BI. Se conserva la pregunta de negocio, la población, las definiciones y las estimaciones de las Partes 1 y 2; no se plantean nuevas hipótesis.
+
+### Modelo de datos
+
+La tabla central `Fact_Adolescentes` tiene un grano de un adolescente de 15 o 16 años y conserva 7.792 filas, incluidas 75 sin rezago comparable. Las seis dimensiones tienen relaciones activas 1:N, con filtro unidireccional hacia el hecho. Las seis tablas de evidencia inferencial son independientes de la estrella descriptiva: sus estimaciones, errores e intervalos no son sumables ni se recalculan bajo filtros arbitrarios.
+
+Los 13 CSV analíticos están en `modelo/hechos/`, `modelo/dimensiones/` y `modelo/evidencia/`; esta última carpeta incluye además tres archivos de control. El identificador de adolescente es técnico, sin las llaves originales de encuesta. El catálogo contiene 40 medidas DAX, incluidas medidas auxiliares y de auditoría.
+
+[Anexo A — modelo dimensional](docs/parte3/anexos_finales/anexo_a.tex) · [Anexo C — diccionario de medidas](docs/parte3/anexos_finales/anexo_c.tex).
+
+![Vista Modelo de Power BI](docs/parte3/anexos_finales/capturas/Modelo_dimensional_Desktop.png)
+
+### Tablero y narrativa
+
+| Página | Propósito | Captura |
+| --- | --- | --- |
+| Panorama | Contextualizar la población y comparar el rezago según suficiencia percibida de ingresos. | [Página 1](docs/parte3/anexos_finales/capturas/pagina_1.png) |
+| Contexto familiar | Explorar diferencias según ocupación del jefe y número de menores. | [Página 2](docs/parte3/anexos_finales/capturas/pagina_2.png) |
+| Robustez | Contrastar las dos definiciones del rezago y su incertidumbre. | [Página 3](docs/parte3/anexos_finales/capturas/pagina_3.png) |
+| Decisión | Sintetizar hallazgos, recomendación y límites para el decisor de referencia. | [Página 4](docs/parte3/anexos_finales/capturas/pagina_4.png) |
+
+![Página Panorama del tablero](docs/parte3/anexos_finales/capturas/pagina_1.png)
+
+El [PBIX definitivo](powerbi/ECV2025_Parte3_Final.pbix) contiene datos importados. Para explorar el tablero se requiere Power BI Desktop; no es necesario reconstruir los microdatos ni actualizar las fuentes. Si se desea actualizar el modelo desde los CSV, configurar la ruta de origen de acuerdo con la [guía de implementación](docs/parte3/guia_implementacion_powerbi.md).
+
+Los filtros interactivos permiten explorar los descriptivos. Los gráficos de intervalos de Contexto familiar y Robustez son elementos gráficos fijos derivados de R; los intervalos de Decisión se presentan como texto fijo. No deben interpretarse como inferencia recalculada para una selección filtrada.
+
+[Anexo D — guion y capturas](docs/parte3/anexos_finales/anexo_d.tex).
+
+### Validación y trazabilidad
+
+| Control | Resultado | Evidencia |
+| --- | ---: | --- |
+| Integridad y consistencia del ETL (controles registrados) | 26/26 | [Validacion_Modelo_CSV.csv](modelo/evidencia/Validacion_Modelo_CSV.csv) |
+| Comparación de resultados exportados de Power BI | 251/251 | [anexo_B_validacion_completado.csv](docs/parte3/evidencia/anexo_B_validacion_completado.csv) |
+| Medias ponderadas condicionadas con `survey::svyby` | 12/12 | [Referencias_Condicionadas_R.csv](modelo/evidencia/Referencias_Condicionadas_R.csv) |
+| Comparación directa de medias condicionadas R–Power BI | 12/12 | [medias_condicionadas_svyby_vs_PowerBI.csv](docs/parte3/evidencia/medias_condicionadas_svyby_vs_PowerBI.csv) |
+
+Las validaciones comprueban concordancia numérica, no una confirmación estadística independiente ni causalidad. El CSV de Power BI procede de la ejecución entregada por el responsable del tablero. Las doce medias condicionadas se comprobaron con el diseño de encuesta utilizado en el estudio en la [ejecución #5 de GitHub Actions](https://github.com/hernanchoporras-afk/evd-ecv2025/actions/runs/47973965613), commit `f4fe289`. Se verificó el contenido estadístico del ZIP compartido, pero su hash no coincide con el digest remoto: no se afirma identidad binaria del ZIP.
+
+[Anexo B — validación resumida](docs/parte3/anexos_finales/anexo_b.tex). La matriz de referencia se conserva en [anexo_B_validacion.csv](docs/parte3/anexo_B_validacion.csv), separada de los resultados comprobados. Los controles del ETL y de Power BI no se suman como pruebas independientes de una hipótesis estadística.
+
 ## Explorar el repositorio
 
 ```text
 .
 ├── .github/
 │   └── workflows/
-│       └── analisis-ecv.yml
-│
+│       ├── analisis-ecv.yml
+│       └── modelo-parte3.yml
 ├── codigo/
 │   ├── parte1/
 │   │   └── ECV2025_Parte1_UNICO.R
@@ -135,23 +194,47 @@ No se incorporaron ACP, segmentación ni modelos predictivos únicamente por com
 │   ├── 03_diagnosticos_diseno.R
 │   ├── 04_potencia_futura.R
 │   ├── 05_heterogeneidad_familiar.R
-│   └── 06_profundizacion_y_figuras.R
-│
-├── datos/
-│   └── Archivos originales de la ECV 2025
-│
+│   ├── 06_profundizacion_y_figuras.R
+│   └── parte3/
+│       ├── 07_etl_dimensional.R
+│       ├── 08_exportar_evidencia.R
+│       └── 09_validar_modelo.R
+├── datos/                       # Microdatos originales ECV 2025
 ├── docs/
 │   ├── metodologia.md
 │   ├── evidencia.md
 │   ├── registro_decisiones.md
-│   └── figuras/
-│
+│   ├── contrato_modelo.md
+│   ├── auditoria/
+│   ├── figuras/
+│   └── parte3/
+│       ├── anexos_finales/      # A–D en LaTeX y capturas
+│       ├── evidencia/           # Validaciones finales
+│       ├── anexo_A_modelo_dimensional.md
+│       ├── anexo_B_validacion.csv
+│       ├── anexo_C_diccionario_medidas.md
+│       └── guia_implementacion_powerbi.md
+├── modelo/
+│   ├── dimensiones/
+│   ├── hechos/
+│   └── evidencia/
+├── modelo preliminar/          # Histórico; no usar como fuente definitiva
+├── powerbi/
+│   ├── ECV2025_Parte3_Final.pbix
+│   ├── consultas_powerquery.md
+│   ├── definir_medidas_consulta.dax
+│   ├── medidas.dax
+│   └── validar_medidas.dax
 ├── run/
 │   ├── README.md
 │   ├── analisis_completo.R
+│   ├── generar_parte3.R
 │   ├── verificar_insumos.R
-│   └── verificar_resultados.R
-│
+│   ├── verificar_resultados.R
+│   ├── verificar_referencias_condicionadas.R
+│   └── validar_powerbi.py
+├── README_PARTE3_BASE.md
+├── LEEME_ENTREGA_TECNICA.md
 └── README.md
 ```
 
@@ -166,10 +249,15 @@ No se incorporaron ACP, segmentación ni modelos predictivos únicamente por com
 | `04_potencia_futura.R` | Escenarios prospectivos de potencia y tamaño muestral |
 | `05_heterogeneidad_familiar.R` | Contraste exploratorio inicial de interacción con `Z2` |
 | `06_profundizacion_y_figuras.R` | Interacciones con `Z1` y `Z2`, modelos ajustados y figuras adicionales |
+| `parte3/07_etl_dimensional.R` | Exportación del hecho y las seis dimensiones |
+| `parte3/08_exportar_evidencia.R` | Exportación de las seis tablas inferenciales |
+| `parte3/09_validar_modelo.R` | Validación de integridad, cifras y evidencia exportada |
+| `run/verificar_referencias_condicionadas.R` | Comprobación de las doce medias ponderadas con el diseño utilizado en R |
+| `run/validar_powerbi.py` | Comparación de resultados DAX exportados con la matriz de referencia |
 
 **Ruta de lectura sugerida:**
 
-[Metodología](docs/metodologia.md) → [Evidencia](docs/evidencia.md) → [Registro de decisiones](docs/registro_decisiones.md) → [Ejecución reproducible](run/README.md).
+[Metodología](docs/metodologia.md) → [Evidencia](docs/evidencia.md) → [Registro de decisiones](docs/registro_decisiones.md) → [Ejecución reproducible de Partes 1 y 2](run/README.md) → [Cierre técnico de Parte 3](LEEME_ENTREGA_TECNICA.md).
 
 ## Reproducir el análisis
 
@@ -178,10 +266,12 @@ No se incorporaron ACP, segmentación ni modelos predictivos únicamente por com
 - R instalado.
 - Paquete [`survey`](https://cran.r-project.org/package=survey).
 - Archivos originales de la ECV 2025 disponibles en `datos/`.
+- Python 3, únicamente para repetir la comparación de los resultados exportados de Power BI.
+- Power BI Desktop, únicamente para explorar o comprobar nuevamente el PBIX.
 
 El programa contempla nombres de archivos con codificaciones irregulares identificadas en algunas descargas de Windows.
 
-### Desde la terminal
+### Partes 1 y 2 desde la terminal
 
 Ejecutar desde la raíz del repositorio:
 
@@ -189,7 +279,7 @@ Ejecutar desde la raíz del repositorio:
 Rscript --vanilla run/analisis_completo.R
 ```
 
-### Desde RStudio
+### Partes 1 y 2 desde RStudio
 
 ```r
 if (!requireNamespace('survey', quietly = TRUE)) {
@@ -209,23 +299,53 @@ El flujo completo:
 6. Genera las figuras originales y complementarias.
 7. Ejecuta las verificaciones automáticas de integridad.
 
-Las salidas locales se almacenan en `resultados/` y `figuras/` y no se versionan.
+Las salidas locales de inferencia y visualización se almacenan en `resultados/` y `figuras/` y no se versionan.
+
+### Parte 3 desde la terminal
+
+Desde la raíz, con R y `survey` instalados:
+
+```bash
+Rscript --vanilla -e "source('run/generar_parte3.R', encoding='UTF-8'); source('run/verificar_referencias_condicionadas.R', encoding='UTF-8')"
+```
+
+Este comando incluye el pipeline de las entregas anteriores, exporta las tablas dimensionales, valida los CSV y comprueba las doce medias condicionadas en una misma sesión. No hace falta ejecutar primero `analisis_completo.R` por separado. Las salidas dimensionales se escriben en `modelo/`, carpeta que contiene también la versión definitiva publicada.
+
+Desde RStudio, en una sesión limpia y con el directorio de trabajo en la raíz:
+
+```r
+if (!requireNamespace('survey', quietly = TRUE)) {
+  install.packages('survey')
+}
+
+source('run/generar_parte3.R', encoding = 'UTF-8')
+source('run/verificar_referencias_condicionadas.R', encoding = 'UTF-8')
+```
 
 ### Desde GitHub Actions
 
-También es posible ejecutar el procedimiento sin instalar R localmente:
+También es posible ejecutar el procedimiento sin instalar R localmente. En la pestaña **Actions**, seleccionar el workflow correspondiente y ejecutar **Run workflow** sobre la rama `main`. Una vez concluida satisfactoriamente la ejecución, descargar los artefactos de su página de resultados.
 
-1. Ingresar a la pestaña **Actions**.
-2. Seleccionar **ECV 2025 | Evidencia reproducible**.
-3. Ejecutar **Run workflow** sobre la rama `main`.
-4. Esperar a que finalice el procedimiento.
-5. Descargar el artefacto **`evidencia-ecv-2025`**.
+| Workflow | Artefactos |
+| --- | --- |
+| [ECV 2025 \| Evidencia reproducible](https://github.com/hernanchoporras-afk/evd-ecv2025/actions/workflows/analisis-ecv.yml) | `evidencia-ecv-2025` |
+| [ECV 2025 \| Modelo dimensional Parte 3](https://github.com/hernanchoporras-afk/evd-ecv2025/actions/workflows/modelo-parte3.yml) | `modelo-ecv-2025-parte3`, `evidencia-ecv-2025-parte3` |
 
-El artefacto contiene las tablas, contrastes, controles y visualizaciones generadas por los scripts.
-
-El flujo también verifica que se conserven los resultados principales y que los dos scripts de heterogeneidad produzcan estimaciones puntuales consistentes para `Z2`.
+Los artefactos tienen una retención de 30 días. El modelo definitivo y las evidencias de cierre se conservan también en el repositorio. El workflow original verifica los resultados principales y la consistencia de las estimaciones de heterogeneidad para `Z2`; el workflow de Parte 3 añade las exportaciones y validaciones dimensionales. GitHub Actions no ejecuta Power BI Desktop.
 
 No se requiere semilla aleatoria, pues los procedimientos incorporados no utilizan remuestreo estocástico. Cada ejecución registra las versiones efectivas de R y los paquetes utilizados.
+
+### Repetir la comparación de Power BI
+
+Con Python 3, sin dependencias adicionales, desde la raíz:
+
+```bash
+python run/validar_powerbi.py docs/parte3/evidencia/Validacion_251_original.csv
+```
+
+El comparador genera `docs/parte3/anexo_B_validacion_completado.csv` por defecto; la evidencia final publicada se conserva en `docs/parte3/evidencia/`. Para una nueva comprobación del PBIX, ejecutar [validar_medidas.dax](powerbi/validar_medidas.dax) en una consulta DAX nueva sobre el modelo guardado, exportar las columnas `Caso` y `Valor_PowerBI`, y ejecutar el comparador con ese archivo. No se deben ajustar las referencias para hacer pasar las pruebas.
+
+La carpeta [modelo preliminar/](modelo%20preliminar/) se conserva únicamente como registro histórico y no debe usarse para reconstruir el tablero definitivo.
 
 ## Visualizaciones disponibles
 
@@ -241,7 +361,7 @@ Además de las figuras iniciales, la profundización incorporó nuevas visualiza
 | `05_brechas_familiares_ponderadas.png` | Brechas económicas por condición familiar |
 | `06_diferencia_entre_brechas.png` | Contrastes directos de heterogeneidad |
 
-Todas las visualizaciones se generan mediante R a partir de los microdatos y los estimadores calculados.
+Las figuras estadísticas de esta tabla se generan mediante R a partir de los microdatos y los estimadores calculados. El tablero de la Parte 3 integra visuales descriptivos de Power BI y evidencia gráfica fija de R.
 
 ## Fuentes, límites y responsabilidad académica
 
@@ -255,8 +375,6 @@ Los resultados se interpretan bajo una aproximación declarada al diseño muestr
 
 El estudio forma parte de **Exploración y Visualización de Datos para lo Socioeconómico (MECA-4603)**.
 
-Su alcance actual es la exploración, la inferencia estadística, la sensibilidad de los resultados, la profundización familiar y la formulación de decisiones diagnósticas respaldadas por evidencia.
-
-El diseño de un tablero interactivo corresponde a una etapa posterior y no constituye un entregable de esta fase.
+Su alcance integra la exploración, la inferencia estadística, la sensibilidad, la profundización familiar, el modelo dimensional reproducible y la visualización interactiva orientada a una decisión diagnóstica. El tablero y los anexos técnicos están publicados; la incorporación y revisión del informe final integrado quedan pendientes.
 
 **Equipo:** Hernán Felipe Yepes, Martín Santiago Gonzales y Jaime Alejandro Parra.
