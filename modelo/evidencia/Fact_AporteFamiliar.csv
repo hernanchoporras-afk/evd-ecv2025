@@ -1,0 +1,5 @@
+"Estimacion_ID","resultado","variable","contraste","grupo","estimacion","error_estandar","li95","ls95","estadistico_t","p_bilateral","gl_diseno","gl_residuales_modelo","n_dominio"
+1,"Y","Z1","Asociacion familiar ajustada (aditiva)","Jefe ocupado menos Jefe no ocupado",-0.120946726595959,0.0913386794524116,-0.300016732506456,0.0581232793145375,-1.32415672441349,0.185520094373424,4380,4377,7451
+2,"Y","Z2","Asociacion familiar ajustada (aditiva)","2 o mas menores menos 1 menor",0.222097475855784,0.0721998444958416,0.080549265851901,0.363645685859667,3.07614895027338,0.00210987244803413,4380,4377,7451
+3,"Y_alt","Z1","Asociacion familiar ajustada (aditiva)","Jefe ocupado menos Jefe no ocupado",-0.0880433884535402,0.0800721161613142,-0.245025232292689,0.0689384553856084,-1.09955116305615,0.271588161369972,4380,4377,7451
+4,"Y_alt","Z2","Asociacion familiar ajustada (aditiva)","2 o mas menores menos 1 menor",0.163748650651549,0.0636805267737119,0.0389026119950194,0.288594689308079,2.57140854430159,0.0101612772840106,4380,4377,7451

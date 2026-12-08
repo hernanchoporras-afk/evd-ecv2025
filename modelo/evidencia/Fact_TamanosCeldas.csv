@@ -1,0 +1,9 @@
+"Estimacion_ID","variable","X","grupo","n_observado"
+1,"Z1","Insuficientes","Jefe no ocupado",924
+2,"Z1","Justo alcanzan","Jefe no ocupado",817
+3,"Z1","Insuficientes","Jefe ocupado",2600
+4,"Z1","Justo alcanzan","Jefe ocupado",3110
+5,"Z2","Insuficientes","1 menor",1107
+6,"Z2","Justo alcanzan","1 menor",1708
+7,"Z2","Insuficientes","2 o mas menores",2417
+8,"Z2","Justo alcanzan","2 o mas menores",2219
