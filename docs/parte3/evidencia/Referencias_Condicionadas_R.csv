@@ -1,0 +1,13 @@
+"Caso","Indicador","Referencia_R","Referencia_matriz","Diferencia"
+"V169","E[Y|X,Z1] ponderada Insuficientes / Jefe no ocupado",1.77388304451528,1.77388304451528,2.22044604925031e-16
+"V198","E[Y|X,Z1] ponderada Justo alcanzan / Jefe no ocupado",1.24905574392027,1.24905574392027,0
+"V227","E[Y|X,Z1] ponderada Superan / Jefe no ocupado",0.853540893442615,0.853540893442615,2.22044604925031e-16
+"V172","E[Y|X,Z1] ponderada Insuficientes / Jefe ocupado",1.72914678691401,1.72914678691401,2.22044604925031e-16
+"V201","E[Y|X,Z1] ponderada Justo alcanzan / Jefe ocupado",1.06694690035232,1.06694690035232,0
+"V230","E[Y|X,Z1] ponderada Superan / Jefe ocupado",0.875194927676478,0.875194927676478,0
+"V175","E[Y|X,Z2] ponderada Insuficientes / 1 menor",1.66614560168182,1.66614560168182,0
+"V204","E[Y|X,Z2] ponderada Justo alcanzan / 1 menor",0.941301016165848,0.941301016165848,-1.11022302462516e-16
+"V233","E[Y|X,Z2] ponderada Superan / 1 menor",0.580785136285878,0.580785136285878,3.33066907387547e-16
+"V178","E[Y|X,Z2] ponderada Insuficientes / 2 o mas menores",1.77133484902181,1.77133484902181,4.44089209850063e-16
+"V207","E[Y|X,Z2] ponderada Justo alcanzan / 2 o mas menores",1.23414297080456,1.23414297080456,0
+"V236","E[Y|X,Z2] ponderada Superan / 2 o mas menores",1.13480597614969,1.13480597614969,2.22044604925031e-16

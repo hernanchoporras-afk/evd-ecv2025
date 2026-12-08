@@ -1,0 +1,24 @@
+Pagina,Objeto,Rol,Campo
+Panorama,cardVisual,Data,Medidas.Adolescentes seleccionados
+Panorama,cardVisual,Data,Medidas.Adolescentes validos
+Panorama,cardVisual,Data,Medidas.Adolescentes excluidos
+Panorama,cardVisual,Data,Medidas.Adolescentes comparacion
+Panorama,cardVisual,Data,Medidas.Poblacion expandida valida
+Panorama,clusteredBarChart,Category,Dim_Suficiencia.Categoria
+Panorama,clusteredBarChart,Tooltips,Medidas.Adolescentes validos
+Panorama,clusteredBarChart,Y,Medidas.Rezago medio ponderado
+Panorama,cardVisual,Data,Medidas.Contraste R Estimacion
+Panorama,cardVisual,Data,Medidas.Contraste R n dominio
+Panorama,cardVisual,Data,Medidas.Contraste R LI95
+Panorama,cardVisual,Data,Medidas.Contraste R LS95
+Contexto familiar,slicer,Values,Dim_Ocupacion_Jefe.Categoria
+Contexto familiar,slicer,Values,Dim_Composicion.Categoria
+Contexto familiar,clusteredBarChart,Category,Dim_Suficiencia.Categoria
+Contexto familiar,clusteredBarChart,Tooltips,Medidas.Adolescentes validos
+Contexto familiar,clusteredBarChart,Y,Medidas.Rezago medio ponderado
+Contexto familiar,cardVisual,Data,Medidas.Brecha economica ponderada
+Contexto familiar,cardVisual,Data,Medidas.Adolescentes comparacion
+Robustez,cardVisual,Data,Medidas.Contraste R Estimacion
+Robustez,cardVisual,Data,Medidas.Contraste R Estimacion
+Decisión,cardVisual,Data,Medidas.Brecha ajustada R Estimacion
+Decisión,cardVisual,Data,Medidas.Aporte familiar R Estimacion
