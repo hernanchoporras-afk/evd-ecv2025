@@ -40,7 +40,8 @@ jobs:
         run: Rscript --vanilla run/verificar_insumos.R
 
       - name: Reconstruir analisis y generar modelo dimensional
-        run: Rscript --vanilla run/generar_parte3.R
+        run: |
+          Rscript --vanilla -e "source('run/generar_parte3.R', encoding='UTF-8'); source('run/verificar_referencias_condicionadas.R', encoding='UTF-8')"
 
       - name: Verificar archivos del modelo
         run: |
