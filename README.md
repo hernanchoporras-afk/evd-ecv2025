@@ -18,7 +18,7 @@
 | Guía de cierre técnico | [LEEME_ENTREGA_TECNICA.md](LEEME_ENTREGA_TECNICA.md) |
 | Informe final integrado | [Descargar informe final (PDF)](docs/parte3/ECV2025_Parte3_Informe_Final.pdf) |
 
-**Estado técnico:** 26/26 controles registrados del ETL, 251/251 resultados exportados de Power BI y 12/12 medias condicionadas con el diseño muestral utilizado en R. El modelo, el tablero y los cuatro anexos están publicados; queda pendiente incorporar y revisar el informe integrado.
+**Estado técnico:** 26/26 controles registrados del ETL, 251/251 resultados exportados de Power BI y 12/12 medias condicionadas con el diseño muestral utilizado en R. El modelo, el tablero, los cuatro anexos y el informe final integrado están publicados y disponibles para su consulta.
 
 ## Una pregunta de interés público
 
@@ -375,6 +375,6 @@ Los resultados se interpretan bajo una aproximación declarada al diseño muestr
 
 El estudio forma parte de **Exploración y Visualización de Datos para lo Socioeconómico (MECA-4603)**.
 
-Su alcance integra la exploración, la inferencia estadística, la sensibilidad, la profundización familiar, el modelo dimensional reproducible y la visualización interactiva orientada a una decisión diagnóstica. El tablero y los anexos técnicos están publicados; la incorporación y revisión del informe final integrado quedan pendientes.
+Su alcance integra la exploración, la inferencia estadística, la sensibilidad, la profundización familiar, el modelo dimensional reproducible y la visualización interactiva orientada a una decisión diagnóstica. El tablero, los anexos técnicos y el informe final integrado están publicados, completando los entregables de las tres partes del proyecto.
 
 **Equipo:** Hernán Felipe Yepes, Martín Santiago Gonzales y Jaime Alejandro Parra.
