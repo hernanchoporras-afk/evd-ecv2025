@@ -1,0 +1,15 @@
+ANEXOS A, B Y C — ECV 2025
+
+1. Subir anexo_a.tex, anexo_b.tex, anexo_c.tex y capturas/Modelo_dimensional_Desktop.png al mismo nivel de main.tex; conservar las cuatro capturas de D.
+2. En el preámbulo incluir, si faltan: \usepackage{graphicx,longtable,booktabs,array,pdflscape,caption}.
+3. Después del cuerpo principal (máx. 3 páginas), insertar:
+\input{anexo_a.tex}
+\input{anexo_b.tex}
+\input{anexo_c.tex}
+\input{anexo_d.tex}
+4. previsualizar_abc.tex solo sirve para comprobar A–C; no incluirlo con \input.
+5. La carpeta evidencia/ se conserva en GitHub o junto al código reproducible, no se requiere para compilar.
+6. La comprobación de las 12 medias con survey::svyby finalizó correctamente: 12/12 dentro de tolerancia. Se incorpora Referencias_Condicionadas_R.csv del ZIP compartido y su comparación directa con los resultados exportados de Power BI. También se conservan las comprobaciones originales de las 12 medias no ponderadas contra Parte 1 y las 12 medias ponderadas desde el CSV definitivo. GitHub Actions, ejecución 5: https://github.com/hernanchoporras-afk/evd-ecv2025/actions/runs/47973965613. El hash del ZIP compartido no coincide con el digest del artefacto remoto; se verificó su contenido, no su identidad binaria.
+7. Revisar el Anexo D: los gráficos de IC de Contexto familiar y Robustez están incorporados como elementos gráficos fijos, no vinculados directamente a Fact_Interacciones/Fact_Contrastes. La tabla del guion debe describirlos así. En Decisión los IC son textos fijos.
+8. No se ejecutó el motor Power BI Desktop aquí: se auditaron la estructura del PBIX, las consultas guardadas, las capturas y los resultados exportados.
+9. Se aporta ajuste_opcional_anexo_D/anexo_d.tex para revisión de Persona 2: compatibilidad con pdfLaTeX (signo menos Unicode) y descripción de las imágenes de IC fijas. No se sustituye el original automáticamente. Si se acepta, usar esta copia con sus cuatro capturas originales.
